@@ -1,0 +1,5 @@
+/* App-level styles. Global styles live in index.css,
+   and each component has its own CSS file. */
+main {
+  overflow-x: hidden;
+}
