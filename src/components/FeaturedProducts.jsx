@@ -25,6 +25,8 @@ function FeaturedProducts({ activeCategory, onShowAll, onAddToCart }) {
           </div>
         )}
 
+        
+
         {visible.length > 0 ? (
           <div className="product-grid">
             {visible.map((product) => (

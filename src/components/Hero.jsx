@@ -1,8 +1,34 @@
+import { useState } from "react";
 import "./Hero.css";
 
 function Hero() {
+
+  const [openclick, setOpenClick] = useState(false)
+
+
+
   return (
     <section id="home" className="hero">
+
+      {openclick && (
+        <div className="modal-overlay" onClick={() => setOpenClick(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setOpenClick(false)}>
+              &times;
+            </button>
+            <h2>🔥 New Season Deals</h2>
+            <p>Get up to 30% off gadgets, fashion and home essentials this week only.</p>
+            <a
+              href="#products"
+              className="btn"
+              onClick={() => setOpenClick(false)}
+            >
+              Shop Now
+            </a>
+          </div >
+        </div >
+      )
+      }
       <div className="container hero-inner">
         <div className="hero-text">
           <span className="hero-badge">🔥 New season deals are live</span>
@@ -15,6 +41,7 @@ function Hero() {
           </p>
           <div className="hero-buttons">
             <a href="#products" className="btn">Shop Now</a>
+            <a onClick={() => setOpenClick(true)} className="btn">Click Now</a>
             <a href="#categories" className="btn btn-outline">Browse Categories</a>
           </div>
           <div className="hero-stats">
@@ -33,7 +60,7 @@ function Hero() {
           </div>
         </div>
       </div>
-    </section>
+    </section >
   );
 }
 
