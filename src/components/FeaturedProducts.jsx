@@ -23,9 +23,10 @@ function FeaturedProducts({ activeCategory, onShowAll, onAddToCart }) {
               ← Show all products
             </button>
           </div>
+          
         )}
 
-        
+
 
         {visible.length > 0 ? (
           <div className="product-grid">
