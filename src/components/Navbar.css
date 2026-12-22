@@ -35,7 +35,9 @@
   transition: color 0.2s;
 }
 
-.nav-links a:hover {
+/* NavLink adds the "active" class to the current page */
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--primary);
 }
 

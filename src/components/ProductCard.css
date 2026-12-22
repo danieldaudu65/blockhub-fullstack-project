@@ -55,6 +55,10 @@
   margin: 4px 0;
 }
 
+.product-info h3 a:hover {
+  color: var(--primary);
+}
+
 .product-rating {
   font-size: 0.85rem;
   color: var(--gray);

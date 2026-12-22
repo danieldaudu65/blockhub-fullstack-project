@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./PromoBanner.css";
 
 function PromoBanner() {
@@ -12,7 +13,7 @@ function PromoBanner() {
               Use code <strong>SHOPEASY25</strong> at checkout. Valid on all products
               this month.
             </p>
-            <a href="#products" className="btn">Grab the deal</a>
+            <Link to="/shop" className="btn">Grab the deal</Link>
           </div>
           <div className="promo-emoji">🎁</div>
         </div>

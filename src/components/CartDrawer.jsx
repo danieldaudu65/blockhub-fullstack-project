@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { formatPrice } from "../data/products.js";
 import "./CartDrawer.css";
 
@@ -19,7 +20,7 @@ function CartDrawer({ open, cart, onClose, onChangeQty, onRemove }) {
           <div className="cart-empty">
             <span>🛒</span>
             <p>Your cart is empty</p>
-            <a href="#products" className="btn" onClick={onClose}>Start shopping</a>
+            <Link to="/shop" className="btn" onClick={onClose}>Start shopping</Link>
           </div>
         ) : (
           <>

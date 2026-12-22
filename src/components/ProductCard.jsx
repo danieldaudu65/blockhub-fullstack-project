@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { formatPrice } from "../data/products.js";
 import "./ProductCard.css";
 
@@ -14,14 +15,21 @@ function ProductCard({ product, onAddToCart }) {
 
   return (
     <div className="product-card">
-      <div className="product-image" style={{ background: product.color }}>
+      <Link
+        to={`/product/${product.id}`}
+        className="product-image"
+        style={{ background: product.color }}
+        aria-label={`View ${product.name}`}
+      >
         {product.tag && <span className="product-tag">{product.tag}</span>}
         <span className="product-icon">{product.icon}</span>
-      </div>
+      </Link>
 
       <div className="product-info">
         <p className="product-category">{product.category}</p>
-        <h3>{product.name}</h3>
+        <h3>
+          <Link to={`/product/${product.id}`}>{product.name}</Link>
+        </h3>
         <p className="product-rating">⭐ {product.rating}</p>
 
         <div className="product-bottom">

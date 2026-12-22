@@ -1,0 +1,64 @@
+.shop {
+  background: var(--light);
+}
+
+.shop-tools {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.shop-tools input,
+.shop-tools select {
+  font: inherit;
+  color: var(--dark);
+  background: var(--white);
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  padding: 12px 20px;
+  min-width: 0;
+}
+
+.shop-tools input {
+  flex: 1;
+}
+
+.shop-tools input:focus-visible,
+.shop-tools select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.shop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-pill {
+  background: var(--white);
+  color: var(--dark);
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-pill:hover {
+  border-color: var(--primary);
+}
+
+.filter-pill.active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--white);
+}
+
+@media (max-width: 600px) {
+  .shop-tools {
+    flex-direction: column;
+  }
+}

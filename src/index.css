@@ -94,6 +94,18 @@ button {
   color: var(--white);
 }
 
+/* Used on the Home, Shop and Product pages */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--gray);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 600px) {
   .section {

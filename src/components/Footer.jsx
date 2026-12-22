@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./Footer.css";
 
 function Footer() {
@@ -7,24 +8,23 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <a href="#home" className="footer-logo">
+          <Link to="/" className="footer-logo">
             Shop<span>Easy</span>
-          </a>
+          </Link>
           <p>Your one-stop shop for quality products at fair prices.</p>
         </div>
 
         <div>
           <h4>Shop</h4>
-          <a href="#categories">Categories</a>
-          <a href="#products">Products</a>
-          <a href="#home">New Arrivals</a>
+          <Link to="/shop">All Products</Link>
+          <Link to="/shop?category=Electronics">Electronics</Link>
+          <Link to="/shop?category=Fashion">Fashion</Link>
         </div>
 
         <div>
-          <h4>Help</h4>
-          <a href="#contact">Contact Us</a>
-          <a href="#contact">Shipping</a>
-          <a href="#contact">Returns</a>
+          <h4>Company</h4>
+          <Link to="/about">About Us</Link>
+          <Link to="/contact">Contact Us</Link>
         </div>
 
         <div>

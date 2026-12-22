@@ -19,10 +19,6 @@
   box-shadow: var(--shadow);
 }
 
-.category-card.active {
-  border-color: var(--primary);
-}
-
 .category-icon {
   font-size: 2rem;
   width: 70px;

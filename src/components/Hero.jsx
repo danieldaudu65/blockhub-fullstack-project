@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./Hero.css";
 
 function Hero() {
@@ -14,7 +15,7 @@ function Hero() {
             Fast delivery anywhere in Nigeria.
           </p>
           <div className="hero-buttons">
-            <a href="#products" className="btn">Shop Now</a>
+            <Link to="/shop" className="btn">Shop Now</Link>
             <a href="#categories" className="btn btn-outline">Browse Categories</a>
           </div>
           <div className="hero-stats">

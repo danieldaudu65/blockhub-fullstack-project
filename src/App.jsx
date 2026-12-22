@@ -1,29 +1,31 @@
 import { useState } from "react";
+import { Route, Routes } from "react-router";
 import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
-import Categories from "./components/Categories.jsx";
-import FeaturedProducts from "./components/FeaturedProducts.jsx";
-import PromoBanner from "./components/PromoBanner.jsx";
-import Newsletter from "./components/Newsletter.jsx";
 import Footer from "./components/Footer.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
+import Home from "./pages/Home.jsx";
+import Shop from "./pages/Shop.jsx";
+import ProductDetails from "./pages/ProductDetails.jsx";
+import About from "./pages/About.jsx";
+import Contact from "./pages/Contact.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import "./App.css";
 
 function App() {
   // Each cart item looks like: { ...product, qty: 1 }
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("All");
 
-  function addToCart(product) {
+  function addToCart(product, qty = 1) {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
+          item.id === product.id ? { ...item, qty: item.qty + qty } : item,
         );
       }
-      return [...prev, { ...product, qty: 1 }];
+      return [...prev, { ...product, qty }];
     });
   }
 
@@ -44,17 +46,18 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       <Navbar cartCount={cartCount} onCartClick={() => setCartOpen(true)} />
       <main>
-        <Hero />
-        <Categories active={activeCategory} onSelect={setActiveCategory} />
-        <FeaturedProducts
-          activeCategory={activeCategory}
-          onShowAll={() => setActiveCategory("All")}
-          onAddToCart={addToCart}
-        />
-        <PromoBanner />
-        <Newsletter />
+        {/* Navbar, Footer and cart stay on screen; only this part changes per page */}
+        <Routes>
+          <Route path="/" element={<Home onAddToCart={addToCart} />} />
+          <Route path="/shop" element={<Shop onAddToCart={addToCart} />} />
+          <Route path="/product/:id" element={<ProductDetails onAddToCart={addToCart} />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
       <CartDrawer

@@ -13,7 +13,7 @@ function Newsletter() {
   }
 
   return (
-    <section id="contact" className="section newsletter">
+    <section id="newsletter" className="section newsletter">
       <div className="container newsletter-inner">
         <h2 className="section-title">Stay in the loop</h2>
         <p className="section-subtitle">

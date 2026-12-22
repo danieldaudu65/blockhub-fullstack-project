@@ -1,31 +1,38 @@
 import { useState } from "react";
+import { Link, NavLink } from "react-router";
 import "./Navbar.css";
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "Categories", href: "#categories" },
-  { label: "Products", href: "#products" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "Shop", to: "/shop" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
+
+
 
 function Navbar({ cartCount, onCartClick }) {
   // true = mobile menu is showing, false = hidden
   const [menuOpen, setMenuOpen] = useState(false);
 
+  
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#home" className="logo">
+        <Link to="/" className="logo" onClick={() => setMenuOpen(false)}>
           Shop<span>Easy</span>
-        </a>
+        </Link>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           {links.map((link) => (
-            <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>
+            <NavLink key={link.label} to={link.to} onClick={() => setMenuOpen(false)}>
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
+
+
 
         <div className="nav-actions">
           <button className="cart-btn" onClick={onCartClick} aria-label="Open cart">
